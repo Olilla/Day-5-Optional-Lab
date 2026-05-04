@@ -1,0 +1,3 @@
+# Lab Summary
+
+The lab was designed around OpenAI native APIs but the quota issue forced a full switch to Cohere for both embeddings and generation. The embed-english-v3.0 model handled the chunked PDF well, and cosine similarity search returned relevant results consistently. The main design choice was keeping the retrieval and generation steps separate so each component is easy to swap or debug independently. Finding the right Cohere model for generation took a few tries since command-r-plus and command-r weren't available on the free tier, but command-r-08-2024 worked fine. The system answers grounded in the source document with citations, which is the core requirement for a production RAG pipeline.
